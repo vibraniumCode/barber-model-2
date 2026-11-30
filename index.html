@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6fa" />
+    <meta name="description" content="Reservá tu próximo corte en unos pocos pasos." />
+    <title>Barber EX — Reservá tu turno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Barber EX, inicio">
+        <svg class="brand-pole" viewBox="0 0 32 40" role="img" aria-label="Poste de barbería rojo, blanco y azul">
+          <defs>
+            <pattern id="barberStripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="4" height="10" fill="#d33e4c" />
+              <rect x="4" width="3" height="10" fill="#fff" />
+              <rect x="7" width="3" height="10" fill="#2869a5" />
+            </pattern>
+          </defs>
+          <path d="M16 31v6M11 37h10" fill="none" stroke="#183b5c" stroke-width="2" stroke-linecap="round" />
+          <rect x="8" y="7" width="16" height="26" rx="8" fill="url(#barberStripes)" stroke="#fff" stroke-width="2" />
+          <rect x="6" y="5" width="20" height="5" rx="2.5" fill="#2869a5" stroke="#fff" stroke-width="1" />
+          <rect x="6" y="29" width="20" height="5" rx="2.5" fill="#d33e4c" stroke="#fff" stroke-width="1" />
+        </svg>
+        <span>BARBER <b>EX</b><span class="brand-sub">TURNOS ONLINE</span></span>
+      </a>
+      <nav class="top-actions" aria-label="Navegación principal">
+        <a class="location-link" href="#ubicacion"><span class="pin">⌖</span> Palermo, Buenos Aires</a>
+        <button class="my-bookings" id="openBookings" type="button"><span aria-hidden="true">▤</span> Mis turnos</button>
+      </nav>
+    </header>
+
+    <main id="inicio" class="page-wrap">
+      <section class="intro-row">
+        <div>
+          <div class="overline"><span class="overline-line"></span> RESERVAS ONLINE <span class="overline-line"></span></div>
+          <h1>Un buen corte<br /><em>cambia el día.</em></h1>
+          <p class="intro-copy">Elegí tu servicio y encontrá el momento perfecto.<br class="desktop-break" /> Nosotros nos ocupamos del resto.</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true"><span>BUEN<br />CORTE</span><b>✳</b><small>DESDE 2018</small></div>
+      </section>
+
+      <div class="booking-layout">
+        <section class="booking-card" aria-label="Reserva de turno">
+          <div class="progress" aria-label="Pasos de la reserva">
+            <div class="progress-step active"><span>1</span><b>Servicio</b></div><i></i>
+            <div class="progress-step active"><span>2</span><b>Fecha y hora</b></div><i></i>
+            <div class="progress-step"><span>3</span><b>Tus datos</b></div>
+          </div>
+
+          <section class="form-block" aria-labelledby="serviceTitle">
+            <div class="block-title"><div><span class="section-kicker">PASO 01</span><h2 id="serviceTitle">¿Qué hacemos hoy?</h2></div><span class="tiny-note">Elegí un servicio</span></div>
+            <div class="service-grid" id="serviceGrid"></div>
+          </section>
+
+          <section class="form-block barber-block" aria-labelledby="barberTitle">
+            <div class="block-title"><div><span class="section-kicker">PASO 02</span><h2 id="barberTitle">Tu barbero</h2></div><span class="tiny-note">Elegí quién te atiende</span></div>
+            <div class="barber-list" id="barberList"></div>
+          </section>
+
+          <section class="form-block date-block" aria-labelledby="dateTitle">
+            <div class="block-title"><div><span class="section-kicker">PASO 03</span><h2 id="dateTitle">Elegí el día</h2></div><div class="month-display" id="monthDisplay"></div></div>
+            <div class="date-strip" id="dateStrip" aria-label="Fechas disponibles"></div>
+            <div class="slots-head"><span>HORARIOS DISPONIBLES</span><span id="slotsDayLabel"></span></div>
+            <div class="time-grid" id="timeGrid"></div>
+            <p class="slots-empty" id="slotsEmpty" hidden>No quedan horarios para esa fecha. Elegí otro día.</p>
+          </section>
+
+          <section class="form-block customer-block" aria-labelledby="customerTitle">
+            <div class="block-title"><div><span class="section-kicker">PASO 04</span><h2 id="customerTitle">Tus datos</h2></div><span class="tiny-note">Para confirmar la reserva</span></div>
+            <div class="customer-fields">
+              <label>Nombre y apellido<input id="customerName" autocomplete="name" placeholder="Ej. Juan Pérez" /></label>
+              <label>WhatsApp<input id="customerPhone" type="tel" autocomplete="tel" placeholder="11 5555 5555" /></label>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button id="confirmBooking" class="confirm-button" type="button">Confirmar mi turno <span aria-hidden="true">↗</span></button>
+            <p class="no-payment"><span aria-hidden="true">♡</span> Reservá ahora, pagá en el local</p>
+          </section>
+        </section>
+
+        <aside class="summary-card" aria-label="Resumen de la reserva">
+          <div class="summary-cover">
+            <div class="cover-label"><span>BARBER EX</span><span>EST. MMXVIII</span></div>
+            <div class="cover-art"><div class="art-sun"></div><div class="art-arch"></div><span>BUEN<br />CORTE<br /><i>BUEN DÍA.</i></span></div>
+            <div class="cover-bottom"><span>✳</span><span>BUENOS AIRES · ARGENTINA</span></div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-heading"><div><span class="section-kicker">TU VISITA</span><h2>Tu reserva</h2></div><span class="summary-sparkle">✳</span></div>
+            <div class="summary-line"><span>Servicio</span><strong id="summaryService">Elegí un servicio</strong></div>
+            <div class="summary-line"><span>Barbero</span><strong id="summaryBarber">A elección</strong></div>
+            <div class="summary-line"><span>Fecha</span><strong id="summaryDate">Elegí un día</strong></div>
+            <div class="summary-line"><span>Horario</span><strong id="summaryTime">Elegí un horario</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="summaryPrice">$ —</strong></div>
+            <div class="summary-address" id="ubicacion"><span class="address-icon">⌖</span><span><b>Barber EX</b><small>Av. Armenia 1840, Palermo</small></span></div>
+            <p class="demo-note">Este modelo de prueba guarda las reservas en este navegador.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="page-footer"><span>BARBER EX © 2026</span><span>Hecho para que vuelvas.</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Cerrar">×</button>
+        <div id="dialogContent"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
